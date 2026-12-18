@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaffPay Pro | Business Owner Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #0f172a; color: #1e293b; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .card { background: white; width: 100%; max-width: 420px; border-radius: 16px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); }
+        .logo-box { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .logo-box svg { width: 42px; height: 42px; }
+        .brand { font-size: 1.4rem; font-weight: 800; color: #0f172a; }
+        .brand span { color: #059669; }
+        .tabs { display: flex; background: #f1f5f9; border-radius: 10px; padding: 0.25rem; margin-bottom: 1.5rem; }
+        .tab { flex: 1; text-align: center; padding: 0.6rem; font-weight: 600; font-size: 0.9rem; border-radius: 8px; cursor: pointer; color: #64748b; transition: 0.2s; }
+        .tab.active { background: white; color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        label { display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 0.3rem; }
+        input { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 1rem; }
+        input:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); }
+        button { width: 100%; background: #059669; color: white; border: none; border-radius: 8px; padding: 0.8rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #047857; }
+        .hidden { display: none; }
+        .msg { text-align: center; font-size: 0.85rem; margin-top: 1rem; font-weight: 600; }
+        .error { color: #dc2626; }
+        .success { color: #059669; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo-box">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+                <rect width="40" height="40" rx="10" fill="#10B981"/>
+                <path d="M12 25L18 19L22 23L29 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="29" cy="14" r="2.5" fill="white"/>
+            </svg>
+            <div class="brand">StaffPay <span>Pro</span></div>
+        </div>
+
+        <div class="tabs">
+            <div id="tab-login" class="tab active" onclick="switchTab('login')">Owner Login</div>
+            <div id="tab-register" class="tab" onclick="switchTab('register')">Register Business</div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+            <label>Admin Email</label>
+            <input type="email" id="login-email" placeholder="owner@company.com" required>
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+            <button type="submit">Access Payroll Dashboard</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden">
+            <label>Company / Business Name</label>
+            <input type="text" id="reg-business" placeholder="e.g. Rift Valley Logistics Ltd" required>
+            <label>Admin Email</label>
+            <input type="email" id="reg-email" placeholder="owner@company.com" required>
+            <label>Create Password</label>
+            <input type="password" id="reg-password" placeholder="Minimum 6 characters" required>
+            <button type="submit">Create Business Account</button>
+        </form>
+
+        <div id="status-msg" class="msg"></div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            document.getElementById('status-msg').textContent = '';
+            if (mode === 'login') {
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('tab-register').classList.remove('active');
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('register-form').classList.add('hidden');
+            } else {
+                document.getElementById('tab-register').classList.add('active');
+                document.getElementById('tab-login').classList.remove('active');
+                document.getElementById('register-form').classList.remove('hidden');
+                document.getElementById('login-form').classList.add('hidden');
+            }
+        }
+
+        // Handle Business Registration
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('status-msg');
+            const res = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    business_name: document.getElementById('reg-business').value,
+                    email: document.getElementById('reg-email').value,
+                    password: document.getElementById('reg-password').value
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                msg.className = 'msg success';
+                msg.textContent = 'Account created! Switch to Owner Login to sign in.';
+                e.target.reset();
+                setTimeout(() => switchTab('login'), 1200);
+            } else {
+                msg.className = 'msg error';
+                msg.textContent = data.error || 'Registration failed.';
+            }
+        });
+
+        // Handle Owner Login
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('status-msg');
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: document.getElementById('login-email').value,
+                    password: document.getElementById('login-password').value
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                localStorage.setItem('staffpay_token', data.token);
+                localStorage.setItem('staffpay_business', data.business_name);
+                window.location.href = '/';
+            } else {
+                msg.className = 'msg error';
+                msg.textContent = data.error || 'Invalid credentials.';
+            }
+        });
+    </script>
+</body>
+</html>

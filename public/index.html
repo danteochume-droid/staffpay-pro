@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaffPay Pro | Business HR & Payroll System</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #f1f5f9; color: #1e293b; line-height: 1.5; }
+        nav { background: #0f172a; color: white; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav > div { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        nav svg { width: 40px; height: 40px; flex-shrink: 0; }
+        .flex { display: flex; } .items-center { align-items: center; } .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; }
+        .text-xl { font-size: 1.25rem; } .font-bold { font-weight: 700; } .font-semibold { font-weight: 600; }
+        .text-emerald-400 { color: #34d399; } .text-emerald-600 { color: #059669; } .text-slate-400 { color: #94a3b8; }
+        .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-lg { font-size: 1.125rem; } .text-3xl { font-size: 1.875rem; }
+        main { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+        .grid { display: grid; gap: 1.5rem; margin-bottom: 2rem; }
+        @media (min-width: 768px) { .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); } .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); } .md\:col-span-2 { grid-column: span 2; } }
+        @media (min-width: 1024px) { .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); } .lg\:col-span-2 { grid-column: span 2; } }
+        .bg-white { background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        label { display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 0.25rem; }
+        input, select, textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 0.75rem; background: white; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); }
+        button { cursor: pointer; border: none; border-radius: 8px; padding: 0.55rem 1rem; font-weight: 600; color: white; transition: 0.2s; font-size: 0.85rem; }
+        .btn-dark { background: #0f172a; } .btn-dark:hover { background: #1e293b; }
+        .btn-green { background: #059669; } .btn-green:hover { background: #047857; }
+        .btn-blue { background: #2563eb; } .btn-blue:hover { background: #1d4ed8; }
+        .btn-red { background: #dc2626; } .btn-red:hover { background: #b91c1c; }
+        .btn-outline { background: #334155; } .btn-outline:hover { background: #475569; }
+        .w-full { width: 100%; padding: 0.75rem; font-size: 0.95rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; }
+        th { background: #f8fafc; color: #64748b; font-size: 0.75rem; text-transform: uppercase; padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 0.85rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
+        ul { list-style: none; margin-top: 0.5rem; }
+        li { padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+        .badge { border-radius: 9999px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 600; }
+        .bg-blue-50 { background: #eff6ff; color: #1d4ed8; }
+        .bg-emerald-100 { background: #d1fae5; color: #065f46; }
+        .bg-slate-100 { background: #f1f5f9; color: #334155; }
+        .mb-4 { margin-bottom: 1rem; } .mb-8 { margin-bottom: 2rem; } .mt-6 { margin-top: 1.5rem; }
+
+        /* Modal Styling for M-Pesa API Settings */
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
+        .modal-bg.open { display: flex; }
+        .modal-box { background: white; max-width: 500px; width: 100%; border-radius: 14px; padding: 1.75rem; max-height: 90vh; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div>
+            <div class="flex items-center gap-3">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+                    <rect width="40" height="40" rx="10" fill="#10B981"/>
+                    <path d="M12 25L18 19L22 23L29 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="29" cy="14" r="2.5" fill="white"/>
+                </svg>
+                <div>
+                    <span class="text-xl font-bold">StaffPay <span class="text-emerald-400">Pro</span></span>
+                    <p class="text-xs text-slate-400">Enterprise HR & Payroll Suite</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="nav-business-name" class="text-sm font-semibold text-emerald-400"></span>
+                <button onclick="openSettings()" class="btn-outline">M-Pesa API Settings</button>
+                <button onclick="logout()" class="btn-red">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Summary Cards -->
+        <div class="grid md:grid-cols-3">
+            <div class="bg-white">
+                <p class="text-sm font-semibold text-slate-400">Total Active Employees</p>
+                <h2 id="stat-employees" class="text-3xl font-bold">0</h2>
+            </div>
+            <div class="bg-white">
+                <p class="text-sm font-semibold text-slate-400">Departments</p>
+                <h2 id="stat-departments" class="text-3xl font-bold">0</h2>
+            </div>
+            <div class="bg-white">
+                <p class="text-sm font-semibold text-slate-400">Monthly Payroll Budget</p>
+                <h2 id="stat-payroll" class="text-3xl font-bold text-emerald-600">KES 0</h2>
+            </div>
+        </div>
+
+        <!-- Forms Grid -->
+        <div class="grid lg:grid-cols-3">
+            <div class="bg-white">
+                <h3 class="text-lg font-bold mb-4">1. Add Department</h3>
+                <form id="dept-form">
+                    <label>Department Name</label>
+                    <input type="text" id="dept-name" placeholder="e.g. Sales & Marketing" required>
+                    <label>Department Head</label>
+                    <input type="text" id="dept-manager" placeholder="e.g. Mary Wanjiku">
+                    <button type="submit" class="btn-dark w-full">Save Department</button>
+                </form>
+                <div class="mt-6">
+                    <h4 class="text-xs font-bold text-slate-400" style="text-transform:uppercase;">Active Departments</h4>
+                    <ul id="dept-list"></ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white">
+                <h3 class="text-lg font-bold mb-4">2. Register New Employee</h3>
+                <form id="emp-form" class="grid md:grid-cols-2" style="margin-bottom:0;">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="emp-name" placeholder="e.g. David Kamau" required>
+                    </div>
+                    <div>
+                        <label>Phone Number (M-Pesa)</label>
+                        <input type="text" id="emp-phone" placeholder="e.g. 0712345678" required>
+                    </div>
+                    <div>
+                        <label>Department</label>
+                        <select id="emp-dept" required><option value="">-- Select Department --</option></select>
+                    </div>
+                    <div>
+                        <label>Job Role / Title</label>
+                        <input type="text" id="emp-title" placeholder="e.g. Accountant" required>
+                    </div>
+                    <div>
+                        <label>Date Hired (Calculates Years)</label>
+                        <input type="date" id="emp-hire-date" required>
+                    </div>
+                    <div>
+                        <label>Monthly Salary (KES)</label>
+                        <input type="number" id="emp-salary" placeholder="e.g. 45000" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="btn-green w-full">+ Add Employee to Payroll</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Employee Roster -->
+        <div class="bg-white mb-8">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Employee Roster & Salary Disbursement</h3>
+                <span id="payout-mode-badge" class="badge bg-emerald-100">Mode: Manual Log</span>
+            </div>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Department & Role</th>
+                            <th>Tenure (Years)</th>
+                            <th>Monthly Pay</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emp-table"></tbody>
+                </table>
+            </div>
+        </div>
+<!-- Payment History & Payslips -->
+ <!-- Payment History & Payslips -->
+        <div class="bg-white">
+            <h3 class="text-lg font-bold mb-4">Salary Payout Receipts & Payslips</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Receipt Ref</th>
+                            <th>Employee</th>
+                            <th>Pay Month</th>
+                            <th>Amount Paid</th>
+                            <th>Status</th>
+                            <th style="text-align:right;">Payslip</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payment-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Business M-Pesa Daraja B2C Settings Modal -->
+    <div id="settings-modal" class="modal-bg">
+        <div class="modal-box">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Business M-Pesa Daraja B2C Setup</h3>
+                <button type="button" onclick="closeSettings()" class="btn-red">X</button>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">
+                Enter your company's Safaricom Daraja B2C credentials for direct M-Pesa payouts, or leave on Manual Log.
+            </p>
+            <form id="settings-form">
+                <label>Disbursement Mode</label>
+                <select id="set-mode">
+                    <option value="Manual Log">Manual Log (No API Keys Needed)</option>
+                    <option value="Sandbox">M-Pesa Daraja Sandbox (Testing)</option>
+                    <option value="Live">M-Pesa Daraja Live (Production)</option>
+                </select>
+                <label>Daraja Consumer Key</label>
+                <input type="text" id="set-key" placeholder="Enter Consumer Key">
+                <label>Daraja Consumer Secret</label>
+                <input type="password" id="set-secret" placeholder="Enter Consumer Secret">
+                <label>Business Shortcode (Paybill)</label>
+                <input type="text" id="set-shortcode" placeholder="e.g. 600987">
+                <label>Initiator Name</label>
+                <input type="text" id="set-initiator" placeholder="e.g. testapi">
+                <label>Security Credential</label>
+                <textarea id="set-credential" rows="2" placeholder="Paste encrypted Security Credential"></textarea>
+                <button type="submit" class="btn-green w-full">Save Business Payment Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('staffpay_token');
+        const businessName = localStorage.getItem('staffpay_business') || 'My Business';
+        if (!token) window.location.href = '/login.html';
+        document.getElementById('nav-business-name').textContent = businessName;
+
+        function logout() {
+            localStorage.removeItem('staffpay_token');
+            localStorage.removeItem('staffpay_business');
+            window.location.href = '/login.html';
+        }
+
+        async function loadDashboard() {
+            const stats = await (await fetch('/api/stats')).json();
+            document.getElementById('stat-employees').textContent = stats.active_employees;
+            document.getElementById('stat-departments').textContent = stats.total_departments;
+            document.getElementById('stat-payroll').textContent = 'KES ' + Number(stats.monthly_payroll).toLocaleString();
+
+            const settings = await (await fetch('/api/settings')).json();
+            document.getElementById('payout-mode-badge').textContent = 'Payout Mode: ' + (settings.mpesa_mode || 'Manual Log');
+
+            const depts = await (await fetch('/api/departments')).json();
+            const deptSelect = document.getElementById('emp-dept');
+            const deptList = document.getElementById('dept-list');
+            deptSelect.innerHTML = '<option value="">-- Select Department --</option>';
+            deptList.innerHTML = '';
+            depts.forEach(d => {
+                deptSelect.innerHTML += `<option value="${d.id}">${d.name}</option>`;
+                deptList.innerHTML += `<li><div><strong>${d.name}</strong><div class="text-xs text-slate-400">Head: ${d.manager_name || 'N/A'}</div></div><span class="badge bg-slate-100">${d.staff_count} staff</span></li>`;
+            });
+
+            const employees = await (await fetch('/api/employees')).json();
+            const empTable = document.getElementById('emp-table');
+            empTable.innerHTML = '';
+            employees.forEach(emp => {
+                const tenureText = emp.years_worked === 1 ? '1 Year' : emp.years_worked + ' Years';
+                empTable.innerHTML += `
+                    <tr>
+                        <td><strong>${emp.full_name}</strong><div class="text-xs text-slate-400">${emp.phone}</div></td>
+                        <td>${emp.department_name || 'General'}<div class="text-xs text-slate-400">${emp.job_title}</div></td>
+                        <td><span class="badge bg-blue-50">${tenureText}</span></td>
+                        <td><strong>KES ${Number(emp.base_salary).toLocaleString()}</strong></td>
+                        <td style="text-align:right;">
+                            <div class="flex gap-2" style="justify-content:flex-end;">
+                                <button onclick="payEmployee(${emp.id}, '${emp.full_name}', ${emp.base_salary})" class="btn-green">Pay</button>
+                                <button onclick="editEmployee(${emp.id}, '${emp.full_name}', '${emp.job_title}', ${emp.base_salary})" class="btn-blue">Edit</button>
+                                <button onclick="removeEmployee(${emp.id}, '${emp.full_name}')" class="btn-red">Remove</button>
+                            </div>
+                        </td>
+                    </tr>`;
+            });
+
+            const payments = await (await fetch('/api/payments')).json();
+            const payTable = document.getElementById('payment-table');
+            payTable.innerHTML = '';
+            payments.forEach(p => {
+                const pData = encodeURIComponent(JSON.stringify(p));
+                payTable.innerHTML += `
+                    <tr>
+                        <td style="font-family:monospace; font-size:0.8rem;">${p.transaction_ref}</td>
+                        <td><strong>${p.full_name}</strong></td>
+                        <td>${p.pay_month}</td>
+                        <td><strong>KES ${Number(p.amount_paid).toLocaleString()}</strong></td>
+                        <td><span class="badge bg-emerald-100">${p.status}</span></td>
+                        <td style="text-align:right;">
+                            <button onclick="printPayslip('${pData}')" class="btn-dark">Print Payslip</button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        document.getElementById('dept-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await fetch('/api/departments', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: document.getElementById('dept-name').value,
+                    manager_name: document.getElementById('dept-manager').value
+                })
+            });
+            e.target.reset();
+            loadDashboard();
+        });
+
+        document.getElementById('emp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await fetch('/api/employees', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    full_name: document.getElementById('emp-name').value,
+                    phone: document.getElementById('emp-phone').value,
+                    department_id: document.getElementById('emp-dept').value,
+                    job_title: document.getElementById('emp-title').value,
+                    hire_date: document.getElementById('emp-hire-date').value,
+                    base_salary: document.getElementById('emp-salary').value
+                })
+            });
+            e.target.reset();
+            loadDashboard();
+        });
+
+        async function editEmployee(id, name, currentTitle, currentSalary) {
+            const newSalary = prompt('Enter new monthly salary (KES) for ' + name + ':', currentSalary);
+            if (newSalary === null) return;
+            const newTitle = prompt('Enter job title for ' + name + ':', currentTitle);
+            if (newTitle === null) return;
+
+            await fetch('/api/employees/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ base_salary: newSalary, job_title: newTitle })
+            });
+            loadDashboard();
+        }
+
+        async function removeEmployee(id, name) {
+            if (!confirm('Remove ' + name + ' from active payroll?')) return;
+            await fetch('/api/employees/' + id, { method: 'DELETE' });
+            loadDashboard();
+        }
+
+        async function payEmployee(id, name, amount) {
+            const currentMonth = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+            if (!confirm('Confirm salary disbursement of KES ' + Number(amount).toLocaleString() + ' to ' + name + ' for ' + currentMonth + '?')) return;
+
+            const res = await fetch('/api/pay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ employee_id: id, pay_month: currentMonth, amount_paid: amount, payment_method: 'M-Pesa' })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('Salary Disbursed (' + data.mode + ')! Receipt: ' + data.transaction_ref);
+                loadDashboard();
+            } else {
+                alert('Payment Error: ' + data.error);
+            }
+        }
+
+function printPayslip(encodedData) {
+            const p = JSON.parse(decodeURIComponent(encodedData));
+            const d = p.deductions || { gross: p.amount_paid, nssf: 0, shif: 0, housingLevy: 0, paye: 0, netPay: p.amount_paid };
+            const win = window.open('', '_blank', 'width=650,height=800');
+            const doc = win.document;
+            doc.body.style.fontFamily = "'Segoe UI', sans-serif";
+            doc.body.style.padding = "40px";
+            doc.body.style.color = "#1e293b";
+
+            const box = doc.createElement('div');
+            box.style.cssText = "border:2px solid #0f172a; padding:30px; border-radius:10px; max-width:520px; margin:auto;";
+
+            function addLine(label, val, styleType) {
+                const row = doc.createElement('div');
+                row.style.cssText = "display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #e2e8f0;";
+                if (styleType === 'deduct') row.style.color = "#dc2626";
+                if (styleType === 'total') {
+                    row.style.cssText = "display:flex; justify-content:space-between; padding:14px 0; border-top:2px solid #0f172a; margin-top:12px; font-weight:bold; font-size:1.15rem; color:#059669;";
+                }
+                const left = doc.createElement('span');
+                left.textContent = label;
+                const right = doc.createElement('strong');
+                right.textContent = val;
+                row.appendChild(left);
+                row.appendChild(right);
+                box.appendChild(row);
+            }
+
+            const title = doc.createElement('h2');
+            title.textContent = businessName + ' - Official Payslip';
+            title.style.marginBottom = "16px";
+            box.appendChild(title);
+
+            addLine('Pay Period:', p.pay_month);
+            addLine('Receipt Ref:', p.transaction_ref);
+            addLine('Employee Name:', p.full_name);
+            addLine('Phone / M-Pesa:', p.phone);
+            addLine('Department:', p.department_name || 'General');
+            addLine('Job Role:', p.job_title);
+            addLine('Years of Service:', p.years_worked + ' Year(s)');
+            addLine('Gross Salary:', 'KES ' + Number(d.gross).toLocaleString());
+            addLine('NSSF (6%):', '- KES ' + Number(d.nssf).toLocaleString(), 'deduct');
+            addLine('SHIF (2.75%):', '- KES ' + Number(d.shif).toLocaleString(), 'deduct');
+            addLine('Housing Levy (1.5%):', '- KES ' + Number(d.housingLevy).toLocaleString(), 'deduct');
+            addLine('PAYE Tax (Net of Relief):', '- KES ' + Number(d.paye).toLocaleString(), 'deduct');
+            addLine('NET SALARY PAID (' + p.payment_method + '):', 'KES ' + Number(p.amount_paid).toLocaleString(), 'total');
+
+            doc.body.appendChild(box);
+            win.print();
+        }
+        async function openSettings() {
+            const s = await (await fetch('/api/settings')).json();
+            document.getElementById('set-mode').value = s.mpesa_mode || 'Manual Log';
+            document.getElementById('set-key').value = s.consumer_key || '';
+            document.getElementById('set-secret').value = s.consumer_secret || '';
+            document.getElementById('set-shortcode').value = s.shortcode || '';
+            document.getElementById('set-initiator').value = s.initiator_name || '';
+            document.getElementById('set-credential').value = s.security_credential || '';
+            document.getElementById('settings-modal').classList.add('open');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.remove('open');
+        }
+
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await fetch('/api/settings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    mpesa_mode: document.getElementById('set-mode').value,
+                    consumer_key: document.getElementById('set-key').value,
+                    consumer_secret: document.getElementById('set-secret').value,
+                    shortcode: document.getElementById('set-shortcode').value,
+                    initiator_name: document.getElementById('set-initiator').value,
+                    security_credential: document.getElementById('set-credential').value
+                })
+            });
+            closeSettings();
+            alert('Business M-Pesa settings saved!');
+            loadDashboard();
+        });
+
+        loadDashboard();
+    </script>
+</body>
+</html>
